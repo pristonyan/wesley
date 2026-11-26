@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrasilStay - Rede Hoteleira & Clube de Vantagens</title>
+    <style>
+        :root {
+            --primary: #0f2942;
+            --primary-light: #1e466e;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --success: #16a34a;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navbar */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn-nav {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 41, 66, 0.75), rgba(15, 41, 66, 0.75)),
+                        url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 5%;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 2rem auto;
+            color: #e2e8f0;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* Hotels Grid */
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .hotel-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .hotel-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .hotel-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hotel-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            align-self: flex-start;
+        }
+
+        .hotel-title {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .hotel-location {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hotel-desc {
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .hotel-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-info small {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .price-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .points-tag {
+            font-size: 0.8rem;
+            color: var(--accent-hover);
+            font-weight: 600;
+        }
+
+        .btn-book {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-book:hover {
+            background: var(--primary-light);
+        }
+
+        /* Loyalty & Account Section */
+        .account-section {
+            background-color: var(--white);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .account-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (max-width: 850px) {
+            .account-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .card-box {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 0.85rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Member Dashboard */
+        .member-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(15, 41, 66, 0.2);
+            margin-bottom: 1.5rem;
+        }
+
+        .member-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .tier-badge {
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .points-display {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        .bonus-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .bonus-list li {
+            background: var(--white);
+            padding: 0.9rem 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bonus-status {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateY(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Brasil<span>Stay</span></div>
+        <nav>
+            <a href="#hoteis">Nossos Hotéis</a>
+            <a href="#clube">Área do Cliente & Bônus</a>
+            <button class="btn-nav" onclick="document.getElementById('clube').scrollIntoView({behavior: 'smooth'})">Acessar Bônus</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Descubra o Brasil com Conforto e Vantagens Exclusivas</h1>
+        <p>Hospede-se nos melhores destinos do país, acumule pontos em cada estadia e troque por diárias grátis e upgrades.</p>
+        <button class="btn-nav" style="padding: 0.8rem 1.8rem; font-size: 1rem;" onclick="document.getElementById('hoteis').scrollIntoView({behavior: 'smooth'})">Explorar Destinos</button>
+    </section>
+
+    <!-- Seção de Hotéis por Estado -->
+    <section id="hoteis" class="container">
+        <h2 class="section-title">Hotéis Disponíveis pelo Brasil</h2>
+        <p class="section-subtitle">Selecione um estado para filtrar nossas unidades parceiras e próprias.</p>
+
+        <div class="filter-bar" id="stateFilters">
+            <button class="filter-btn active" data-state="TODOS">Todos os Estados</button>
+            <button class="filter-btn" data-state="SP">São Paulo (SP)</button>
+            <button class="filter-btn" data-state="RJ">Rio de Janeiro (RJ)</button>
+            <button class="filter-btn" data-state="BA">Bahia (BA)</button>
+            <button class="filter-btn" data-state="SC">Santa Catarina (SC)</button>
+            <button class="filter-btn" data-state="AM">Amazonas (AM)</button>
+        </div>
+
+        <div class="hotels-grid" id="hotelsGrid">
+            <!-- Cards inseridos via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Seção de Cadastro e Bônus do Cliente -->
+    <section id="clube" class="account-section">
+        <div class="container">
+            <h2 class="section-title">Clube BrasilStay — Cadastro e Bônus</h2>
+            <p class="section-subtitle">Cadastre-se gratuitamente para ganhar 1.500 pontos de boas-vindas e acompanhar seus benefícios.</p>
+
+            <div class="account-wrapper">
+                <!-- Formulário de Cadastro / Login Simulado -->
+                <div class="card-box">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary);">Criar Conta / Atualizar Perfil</h3>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="userName">Nome Completo</label>
+                            <input type="text" id="userName" placeholder="Ex: Mariana Oliveira" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">E-mail</label>
+                            <input type="email" id="userEmail" placeholder="mariana@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userState">Estado de Residência</label>
+                            <select id="userState">
+                                <option value="SP">São Paulo</option>
+                                <option value="RJ">Rio de Janeiro</option>
+                                <option value="MG">Minas Gerais</option>
+                                <option value="BA">Bahia</option>
+                                <option value="SC">Santa Catarina</option>
+                                <option value="PR">Paraná</option>
+                                <option value="Outro">Outro Estado</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">Cadastrar e Resgatar 1.500 Pontos</button>
+                    </form>
+                </div>
+
+                <!-- Painel de Bônus do Hóspede -->
+                <div>
+                    <div class="member-card">
+                        <div class="member-header">
+                            <div>
+                                <small style="opacity: 0.8;">Titular da Conta</small>
+                                <h3 id="displayMemberName">Visitante (Não cadastrado)</h3>
+                            </div>
+                            <span class="tier-badge" id="displayTier">Nível Bronze</span>
+                        </div>
+                        <small style="opacity: 0.8;">Saldo Atual de Bônus</small>
+                        <div class="points-display"><span id="displayPoints">500</span> pts</div>
+                        <p style="font-size: 0.85rem; opacity: 0.9;" id="displayEmail">Faça seu cadastro ao lado para liberar seu bônus de boas-vindas.</p>
+                    </div>
+
+                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Seus Vouchers e Benefícios Ativos:</h4>
+                    <ul class="bonus-list" id="bonusList">
+                        <li>
+                            <span><strong>10% OFF</strong> na primeira reserva pelo site</span>
+                            <span class="bonus-status">Disponível</span>
+                        </li>
+                        <li>
+                            <span><strong>Café da Manhã Cortesia</strong> em hotéis da rede</span>
+                            <span class="bonus-status">Disponível</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>BrasilStay Hotelaria S.A. — Projeto Piloto de Demonstração. Todas as imagens são ilustrativas.</p>
+    </footer>
+
+    <div id="toast" class="toast">Mensagem de confirmação</div>
+
+    <script>
+        // Dados dos hotéis com links completos (absolutos) de imagens
+        const hotelsData = [
+            {
+                id: 1,
+                name: "Grand Paulista Executive Hotel",
+                state: "SP",
+                city: "São Paulo, SP",
+                price: "R$ 480",
+                pointsEarned: "+480 pts",
+                desc: "Localizado a 2 quadras da Av. Paulista, ideal para viagens de negócios e lazer urbano com piscina aquecida.",
+                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                name: "Copacabana Oceanfront Palace",
+                state: "RJ",
+                city: "Rio de Janeiro, RJ",
+                price: "R$ 790",
+                pointsEarned: "+790 pts",
+                desc: "Vista panorâmica para o mar de Copacabana, rooftop com bar exclusivo e serviço de praia completo.",
+                image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                name: "Costa do Cacau Beach Resort",
+                state: "BA",
+                city: "Ilhéus, BA",
+                price: "R$ 650",
+                pointsEarned: "+650 pts",
+                desc: "Resort pé na areia cercado por coqueirais, gastronomia baiana típica e área de lazer para toda a família.",
+                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                name: "Jurerê Boutique & Spa",
+                state: "SC",
+                city: "Florianópolis, SC",
+                price: "R$ 720",
+                pointsEarned: "+720 pts",
+                desc: "Sofisticação no norte da ilha com spa completo, suítes espaçosas e acesso rápido aos beach clubs.",
+                image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                name: "Rio Negro Eco Lodge",
+                state: "AM",
+                city: "Manaus, AM",
+                price: "R$ 890",
+                pointsEarned: "+890 pts",
+                desc: "Imersão na floresta amazônica com conforto sustentável, passeios guiados e culinária regional.",
+                image: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                name: "Campos do Jordão Serra Inn",
+                state: "SP",
+                city: "Campos do Jordão, SP",
+                price: "R$ 590",
+                pointsEarned: "+590 pts",
+                desc: "Arquitetura alpina aconchegante na Serra da Mantiqueira, lareira nas suítes e fondue exclusivo.",
+                image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // Estado do usuário simulado
+        let userState = {
+            registered: false,
+            name: "Visitante (Não cadastrado)",
+            email: "",
+            points: 500,
+            tier: "Nível Bronze"
+        };
+
+        const hotelsGrid = document.getElementById('hotelsGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // Renderizar hotéis
+        function renderHotels(filterState = "TODOS") {
+            hotelsGrid.innerHTML = "";
+            const filtered = filterState === "TODOS" 
+                ? hotelsData 
+                : hotelsData.filter(h => h.state === filterState);
+
+            filtered.forEach(hotel => {
+                const card = document.createElement('div');
+                card.className = 'hotel-card';
+                card.innerHTML = `
+                    <img src="${hotel.image}" alt="${hotel.name}" class="hotel-img">
+                    <div class="hotel-body">
+                        <span class="hotel-badge">${hotel.state}</span>
+                        <h3 class="hotel-title">${hotel.name}</h3>
+                        <p class="hotel-location">📍 ${hotel.city}</p>
+                        <p class="hotel-desc">${hotel.desc}</p>
+                        <div class="hotel-footer">
+                            <div class="price-info">
+                                <small>Diárias a partir de</small>
+                                <span class="price-value">${hotel.price}</span>
+                                <div class="points-tag">Ganhe ${hotel.pointsEarned}</div>
+                            </div>
+                            <button class="btn-book" onclick="simulateBooking('${hotel.name}', ${parseInt(hotel.pointsEarned.replace(/\D/g,''))})">Reservar</button>
+                        </div>
+                    </div>
+                `;
+                hotelsGrid.appendChild(card);
+            });
+        }
+
+        // Eventos dos botões de filtro
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderHotels(btn.getAttribute('data-state'));
+            });
+        });
+
+        // Cadastro de usuário e atualização de bônus
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('userName').value.trim();
+            const emailInput = document.getElementById('userEmail').value.trim();
+
+            if (!userState.registered) {
+                userState.points += 1500;
+                userState.registered = true;
+                
+                // Adiciona novo benefício na lista
+                const bonusList = document.getElementById('bonusList');
+                const newLi = document.createElement('li');
+                newLi.innerHTML = `
+                    <span><strong>Bônus Boas-Vindas (+1.500 pts)</strong> creditado</span>
+                    <span class="bonus-status">Ativo</span>
+                `;
+                bonusList.prepend(newLi);
+            }
+
+            userState.name = nameInput;
+            userState.email = emailInput;
+            userState.tier = userState.points >= 2000 ? "Nível Ouro" : "Nível Prata";
+
+            updateDashboard();
+            showToast(`Bem-vindo(a), ${nameInput}! Seus pontos foram atualizados.`);
+        });
+
+        // Simular reserva e acúmulo de pontos
+        function simulateBooking(hotelName, earnedPoints) {
+            userState.points += earnedPoints;
+            if (userState.points >= 2500) {
+                userState.tier = "Nível Diamante";
+            } else if (userState.points >= 1500) {
+                userState.tier = "Nível Ouro";
+            }
+            updateDashboard();
+            showToast(`Pré-reserva em ${hotelName} simulada! +${earnedPoints} pts adicionados.`);
+        }
+
+        function updateDashboard() {
+            document.getElementById('displayMemberName').textContent = userState.name;
+            document.getElementById('displayPoints').textContent = userState.points.toLocaleString('pt-BR');
+            document.getElementById('displayTier').textContent = userState.tier;
+            if (userState.email) {
+                document.getElementById('displayEmail').textContent = `Conta vinculada: ${userState.email}`;
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        // Inicializa a página
+        renderHotels();
+    </script>
+</body>
+</html>
